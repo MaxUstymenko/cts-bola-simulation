@@ -247,10 +247,10 @@ def baselines():
     Nw0 = [chN("Nw0", None, k) for k in range(3)]
     Nl = [chN("Nl", None, k) for k in range(3)]
     return {
-        "CTS v1 (повний профіль, ЕТАП 5)":  cts_variant(),
-        "CTS v1 (профіль 10 с, ЕТАП 5)":    cts_variant(win="10s"),
+        "CTS v1 (повний профіль)":  cts_variant(),
+        "CTS v1 (профіль 10 с)":    cts_variant(win="10s"),
         "Абляція: без рекурсії":           ([lambda r: r["c0"]] + Nw0, "min"),
-        "CTS з ПР № 4 (лекс. K,−B)":        ([lambda r: r["pr4"]], "min"),
+        "CTS (лекс. K,−B)":        ([lambda r: r["pr4"]], "min"),
         "Аналог Lin et al. (E_u,r + N)":    ([lambda r: r["g0"]] + Nl, "min"),
         "Новий ID":                        ([lambda r: r["g0"]], "min"),
         "Частота (запити за 10 с)":        ([lambda r: -r["n10"]], "min"),
