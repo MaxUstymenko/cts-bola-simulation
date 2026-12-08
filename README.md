@@ -1,5 +1,7 @@
 # CTS-BOLA: simulation code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24969920.svg)](https://doi.org/10.5281/zenodo.24969920)
+
 Research software accompanying the paper:
 
 > Maksym Ustymenko. Detecting Object-Level Authorization
