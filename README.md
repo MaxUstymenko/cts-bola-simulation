@@ -1,18 +1,46 @@
 # CTS-BOLA: simulation code
 
-Simulation code for the paper:
+Research software accompanying the paper:
 
-> Ustymenko M. S. *Method for detecting signs of BOLA/IDOR in REST APIs based on dynamic context-graph session analysis* (in Ukrainian: «Метод виявлення ознак BOLA/IDOR у REST API на основі динамічного контекстно-графового аналізу сесій»). Submitted to *Technical Sciences and Technologies*, 2026.
+> Maksym Ustymenko. Detecting Object-Level Authorization
+> Violation Signs by Dynamic Context-Graph Session Analysis.
+> 2026.
 
-The script reproduces **all tables and numbers** of the paper's experimental section. The data are **fully synthetic**: no real users, traffic or vulnerabilities are involved.
+Original Ukrainian title: «Виявлення ознак порушення
+об'єктної авторизації динамічним контекстно-графовим
+аналізом сесій».
+
+This repository contains the simulation code, experimental
+scenarios, baseline implementations, and numerical results
+of the proposed CTS method.
+
+All experiments use synthetic data. No real users,
+production traffic, or actual vulnerabilities are involved.
 
 ## What the method does
 
-A passive monitor at the API gateway sees request–response pairs but not the access policy. The method:
+The proposed method passively detects signs of possible
+BOLA/IDOR violations in REST APIs without access to the
+application's authorization policy.
 
-1. **Recursive identifier provenance.** An object key is *supported* only if the user received it from a chain of responses that starts at a *root* operation (one with no client-supplied object key, e.g. `GET /me/orders`). Trust is propagated only through responses to supported events, so a chain started from a guessed foreign key gets no trust (Theorem 2 in the paper).
-2. **Context level and enumeration counters.** The context level `c ∈ {0, 1, 2}` is combined with the number of distinct weakly supported objects accessed in the last 10 s and 24 h.
-3. **Conformal CTS score.** The features are aggregated by a dominance rule and calibrated as a conformal p-value per operation class, with calibration units = users. The false-alarm probability for a random request of a random legitimate user is then at most α (Theorem 1).
+1. **Recursive identifier provenance.** Object keys are
+   supported through time-constrained paths originating
+   from root operations. Under the conditions of Theorem 2,
+   chains starting from unsupported keys do not acquire
+   trust. This property alone does not guarantee an alarm.
+
+2. **Context level and enumeration counters.** The context
+   level c ∈ {0, 1, 2} is combined with counts of distinct
+   weakly supported objects accessed within 10-second
+   and 24-hour windows.
+
+3. **Conformal CTS score.** Features are combined using
+   a dominance rule and calibrated separately for each
+   operation class. Under the exchangeability assumptions
+   of Theorem 1, the false-alarm probability for a randomly
+   selected legitimate user's request does not exceed α.
+   This guarantee does not automatically extend to the
+   entire request stream or individual users.
 
 ## Requirements
 
