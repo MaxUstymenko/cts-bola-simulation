@@ -9,6 +9,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-7041-7331"
     affiliation: "Chernihiv Polytechnic National University"
 version: "1.0.0"
+doi: "10.5281/zenodo.24969920"
 license: MIT
 repository-code: "https://github.com/MaxUstymenko/cts-bola-simulation"
 abstract: >-
