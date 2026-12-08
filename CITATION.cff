@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "CTS-BOLA: Simulation Code"
+type: software
+authors:
+  - family-names: Ustymenko
+    given-names: Maksym
+    email: mxustymen@gmail.com
+    orcid: "https://orcid.org/0009-0009-7041-7331"
+    affiliation: "Chernihiv Polytechnic National University"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/MaxUstymenko/cts-bola-simulation"
+abstract: >-
+  Research software for the simulation-based evaluation
+  of a passive method for detecting signs of object-level
+  authorization violations in REST APIs using dynamic
+  context-graph session analysis. The method combines
+  recursive identifier provenance, context levels,
+  enumeration counters, and conformal calibration.
+  The repository includes synthetic experimental scenarios,
+  baseline implementations, ablation studies, sensitivity
+  analysis, stress tests, and reproducible numerical results.
+keywords:
+  - BOLA
+  - IDOR
+  - REST API
+  - access control
+  - identifier provenance graph
+  - conformal prediction
+  - anomaly detection
+  - passive monitoring
+  - chained attacks
+  - false alarm rate
